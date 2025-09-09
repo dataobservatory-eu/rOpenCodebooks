@@ -19,7 +19,13 @@ knitr::opts_chunk$set(
 [![dataobservatory](https://img.shields.io/badge/ecosystem-dataobservatory.eu-3EA135.svg)](https://dataobservatory.eu/)
 <!-- badges: end -->
 
-The goal of `rOpenCodebooks` is to a minimal interface to define codebooks as data frames or CSV files and publish them as human-readable HTML and machine-readable SKOS/Turtle with stable hash URIs.
+`rOpenCodebooks` provides lightweight, portable codebooks for surveys,
+classifications, controlled vocabularies, and reference datasets.
+
+Codebooks can be created from R data frames or CSV files, enriched with
+bibliographic metadata, linked to datasets and questionnaire variables,
+validated, and published as both human-readable documentation and
+machine-readable SKOS resources.
 
 ## Installation
 
@@ -35,10 +41,31 @@ pak::pak("dataobservatory-eu/opencodebooks")
 `OpenCodebooks` is not just a package — it’s a pattern.  
 The idea is that **codebooks should be as open and portable as the data they describe**.
 
-- **Hash URIs**: Every category gets a stable, citable identifier.  
-- **Minimal**: Define codebooks in a plain CSV or data frame.  
-- **Templated**: Render them into human-readable HTML and machine-readable Turtle (SKOS).  
-- **Static**: Publish on GitHub Pages, GitLab Pages, or any static host. No server config.  
+### Codebooks as data
+
+A codebook is represented as a `codebook_df`, a lightweight extension of
+`dataset_df` where each row represents a concept and each concept has a
+stable identifier.
+
+### Metadata first
+
+Codebooks carry both semantic metadata (SKOS concepts, labels,
+notations, mappings) and bibliographic metadata (DataCite or Dublin
+Core).
+
+### Portable publication
+
+The same codebook can be rendered into:
+
+- an R object,
+- a CSV file,
+- a human-readable HTML page,
+- a SKOS/Turtle vocabulary.
+
+### Linked data ready
+
+Every concept receives a stable hash URI, making codebooks citable,
+reusable, and interoperable across datasets.
 
 
 ```{r example}
@@ -46,6 +73,11 @@ library(opencodebooks)
 ## basic example code
 ```
 
-What is special about using `README.Rmd` instead of just `README.md`? You can include R chunks like so.
+## Relationship to the Data Observatory ecosystem
 
+`rOpenCodebooks` is designed to provide reusable, publishable codebooks
+for datasets and surveys managed with the `dataset` ecosystem. It
+supports workflows where codebooks are shared independently of the data
+they describe and can be reused across projects, surveys, and
+repositories.
 
